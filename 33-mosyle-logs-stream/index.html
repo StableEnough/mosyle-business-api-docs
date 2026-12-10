@@ -1761,7 +1761,7 @@ Content-Type: application/json
 </code></pre>
 <p>The response will contain a Bearer Token as a JSON Web Token (JWT) in the header which will be needed for subsequent requests. The token will expire every 24 hours and will need to be renewed.</p>
 <p>When accessing any other Mosyle Logs Stream API endpoints, include the string "Bearer" followed by the JWT in the request header along with the access token.</p>
-<p><strong>Note:</strong> If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.</p>
+<p>*Note: If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.</p>
 <p>The following snippet will be used in all subsequent requests:</p>
 <pre><code class="language-bash">curl --location 'https://businessapilogs.mosyle.com/v1' \
 --header 'Content-Type: application/json' \
@@ -1769,7 +1769,7 @@ Content-Type: application/json
 --header 'Authorization: Bearer Bearer_Token' \
 </code></pre>
 <p><strong>Request Logs Stream</strong></p>
-<p>When you access the Mosyle Logs Stream API endpoint <strong>/logsstream</strong>, all selected logs will be listed.</p>
+<p>When you access the Mosyle Logs Stream API endpoint <strong>/logsstream</strong> , all selected logs will be listed.</p>
 <p>You can pass an additional parameter to filter your search or change the result.</p>
 <p>Available options:</p>
 <table>

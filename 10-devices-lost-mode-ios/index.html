@@ -1727,7 +1727,7 @@
 
 
 <h1 id="devices-operations-lost-mode-ios-only">Devices Operations - Lost Mode (iOS only)<a class="headerlink" href="#devices-operations-lost-mode-ios-only" title="Permanent link">&para;</a></h1>
-<p>To manage Lost Mode you will access the Mosyle API endpoint <strong>/lostmode</strong> and pass the value <strong>enable</strong>, <strong>disable</strong>, <strong>play_sound</strong>, or <strong>request_location</strong> through the parameter <strong>operation</strong>. This action requires the device UDID is sent through the key parameter devices and/or the device groups ID sent through the key parameter <strong>groups</strong>. A message to be displayed on the screen is also required to be sent through the key parameter <strong>message</strong>.</p>
+<p>To manage Lost Mode you will access the Mosyle API endpoint <strong>/lostmode</strong> and pass the value <strong>enable</strong> , <strong>disable</strong> , <strong>play_sound</strong> , or <strong>request_location</strong> through the parameter <strong>operation</strong>. This action requires the device UDID is sent through the key parameter devices and/or the device groups ID sent through the key parameter <strong>groups</strong>. A message to be displayed on the screen is also required to be sent through the key parameter <strong>message</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -1741,37 +1741,41 @@
 <tr>
 <td>operation</td>
 <td>string</td>
-<td><em>Required</em></td>
+<td>_ Required_</td>
 <td>enable<br>disable<br>play_sound<br>request_location</td>
 </tr>
 <tr>
 <td>devices</td>
 <td>array[string]</td>
-<td><em>Required</em></td>
+<td>_ Required*_</td>
 <td>Array of Unique Device Identifier (Device UDID)</td>
 </tr>
 <tr>
 <td>groups</td>
 <td>array[string]</td>
-<td><em>Optional</em></td>
+<td>_ Optional_</td>
 <td>Array of Device Group ID</td>
 </tr>
 <tr>
 <td>message</td>
 <td>string</td>
-<td><em>Required</em></td>
+<td>_ Required_</td>
 <td>Message to be shown on the screen</td>
 </tr>
 <tr>
 <td>phone_number</td>
 <td>string</td>
-<td><em>Optional</em></td>
+<td>_ Optional_</td>
 <td>The phone number will be shown on the screen along with the message.</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li>
+<ul>
 <li>If a <strong>Device Group ID</strong> has been passed, it is not required to include the <strong>Unique Device Identifier</strong>.</li>
+</ul>
+</li>
 </ul>
 <p>Example request:</p>
 <pre><code class="language-bash">curl --location 'https://businessapi.mosyle.com/v1/lostmode' \
