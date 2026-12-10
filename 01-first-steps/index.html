@@ -1762,7 +1762,7 @@ Content-Type: application/json
 </code></pre>
 <p>The response will contain a Bearer Token as a JSON Web Token (JWT) in the header which will be needed for subsequent requests. The token will <em>expire every 24 hours</em> and will need to be renewed.</p>
 <p>When accessing any other Mosyle API endpoints, include the string "Bearer" followed by the JWT in the request header along with the access token.</p>
-<p>*Note: If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.</p>
+<p><strong>Note:</strong> If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.</p>
 <p>The following snippet will be used in all subsequent requests:</p>
 <pre><code class="language-bash">curl --location 'https://businessapi.mosyle.com/v1' \
 --header 'Content-Type: application/json' \
@@ -1771,7 +1771,7 @@ Content-Type: application/json
 </code></pre>
 <p>For more examples with other languages and to test the API, <a href="https://mybusiness.mosyle.com/downloads/api-docs/API%20Business.json">click here to download the API sample file</a>. (Compatible with Postman and Insomnia).</p>
 <p>Attention: You must change the environment variables and provide your API Token Access, Email and Password when you open the sample archive on Postman or Insomnia.</p>
-<p>Check out the next articles to learn more about the endpoints <strong>/users</strong> , <strong>/devices</strong> , <strong>/usergroups</strong> ,<strong>/devicegroups</strong> and their<strong>operations.</strong></p>
+<p>Check out the next articles to learn more about the endpoints <strong>/users</strong>, <strong>/devices</strong>, <strong>/usergroups</strong>, <strong>/devicegroups</strong> and their <strong>operations</strong>.</p>
 
 
 

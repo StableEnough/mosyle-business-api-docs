@@ -1727,7 +1727,7 @@
 
 
 <h1 id="devices-operations-lock-devices">Devices Operations - Lock Devices<a class="headerlink" href="#devices-operations-lock-devices" title="Permanent link">&para;</a></h1>
-<p>To lock a device you will access the Mosyle API endpoint <strong>/devices</strong> and pass the value <strong>lock_device</strong> through the parameter <strong>operation</strong>. This action requires the device UDIDis sent through the key parameter devices and a six-digit PIN through the key parameter <strong>pincode</strong>. Optionally you can send a message to be displayed on the lock screen of the device through the key parameter <strong>lockmessage.</strong></p>
+<p>To lock a device you will access the Mosyle API endpoint <strong>/devices</strong> and pass the value <strong>lock_device</strong> through the parameter <strong>operation</strong>. This action requires the device UDID is sent through the key parameter devices and a six-digit PIN through the key parameter <strong>pincode</strong>. Optionally you can send a message to be displayed on the lock screen of the device through the key parameter <strong>lockmessage</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -1741,7 +1741,7 @@
 <tr>
 <td>devices</td>
 <td>Array[string]</td>
-<td><em>Required*</em></td>
+<td><em>Required</em></td>
 <td>Device(s) UDID</td>
 </tr>
 <tr>

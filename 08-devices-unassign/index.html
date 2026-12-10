@@ -1727,7 +1727,7 @@
 
 
 <h1 id="devices-operations-unassign-devices">Devices Operations - Unassign Devices<a class="headerlink" href="#devices-operations-unassign-devices" title="Permanent link">&para;</a></h1>
-<p>To unassign devices from specific users you will access the Mosyle API endpoint <strong>/devices</strong> and pass the value <strong>change_to_limbo</strong> through the parameter <strong>operation.</strong> This action requires the <strong>devices</strong> key parameter with the value as an array to include the <em>device UDID</em>.</p>
+<p>To unassign devices from specific users you will access the Mosyle API endpoint <strong>/devices</strong> and pass the value <strong>change_to_limbo</strong> through the parameter <strong>operation</strong>. This action requires the <strong>devices</strong> key parameter with the value as an array to include the <em>device UDID</em>.</p>
 <table>
 <thead>
 <tr>
@@ -1741,13 +1741,13 @@
 <tr>
 <td>operation</td>
 <td>String</td>
-<td>_ Required_</td>
+<td><em>Required</em></td>
 <td>change_to_limbo</td>
 </tr>
 <tr>
 <td>devices</td>
 <td>Array</td>
-<td>_ Required*_</td>
+<td><em>Required</em></td>
 <td>An array of Unique Device Identifier (UDID).</td>
 </tr>
 <tr>
@@ -1759,11 +1759,7 @@
 </tbody>
 </table>
 <ul>
-<li>
-<ul>
 <li>If a <strong>Device Group ID</strong> has been passed, it is not required to include the <strong>Unique Device Identifier</strong>.</li>
-</ul>
-</li>
 </ul>
 <p>Example request:</p>
 <pre><code class="language-bash">curl --location 'https://businessapi.mosyle.com/v1/devices' \
@@ -1824,7 +1820,6 @@
   ]
 }
 </code></pre>
-<p><code></code></p>
 
 
 

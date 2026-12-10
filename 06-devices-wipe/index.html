@@ -1741,13 +1741,13 @@
 <tr>
 <td>operation</td>
 <td>String</td>
-<td>_ Required_</td>
+<td><em>Required</em></td>
 <td>wipe_devices</td>
 </tr>
 <tr>
 <td>devices</td>
 <td>Array</td>
-<td>_ Required*_</td>
+<td><em>Required</em></td>
 <td>An array of Unique Device Identifier (UDID).</td>
 </tr>
 <tr>
@@ -1759,17 +1759,13 @@
 <tr>
 <td>options</td>
 <td>Object (key =&gt; value)</td>
-<td>_ Optional_</td>
+<td><em>Optional</em></td>
 <td>pin_code (6 digits) [macOS only]<br>PreserveDataPlan (bool) [iOS only]<br>DisallowProximitySetup (bool) [iOS only]<br>RevokeVPPLicenses (bool) [iOS &amp; tvOS only]<br>EnableReturnToService (bool) [iOS &amp; tvOS only] - When enabled, this service will use the default WiFi which can be set in the WiFi Authentication profile.<br>ShouldRetryEnrollment (bool) [iOS/iPadOS27+ only] - When enabled, the device retries Return to Service enrollment if the initial enrollment fails after erasure. Requires "EnableReturnToService" to be true.</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>
-<ul>
 <li>If a <strong>Device Group ID</strong> has been passed, it is not required to include the <strong>Unique Device Identifier</strong>.</li>
-</ul>
-</li>
 </ul>
 <p>Example request:</p>
 <pre><code class="language-bash">curl --location 'https://businessapi.mosyle.com/v1/devices' \
