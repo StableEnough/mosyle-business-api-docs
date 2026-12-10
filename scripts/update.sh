@@ -33,4 +33,6 @@ git add docs README.md data/titles.json data/captured.txt
 git commit -m "Update Mosyle API docs (captured $(cat data/captured.txt))"
 git tag "$TAG"
 git push origin HEAD:main "$TAG"
+export NO_MKDOCS_2_WARNING=1
+uv run --group site mkdocs gh-deploy --force
 gh release create "$TAG" --title "${TAG#v}" --notes "Captured $(cat data/captured.txt). $(jq length data/titles.json) articles."

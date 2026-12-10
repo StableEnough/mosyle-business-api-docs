@@ -189,8 +189,21 @@ def build():
             num = fn.split("-")[0]
             lines.append("- [%s](docs/%s) _(article %s)_" % (TITLES[aid], fn, aid))
         lines.append("")
+    readme = "\n".join(lines)
     with open(os.path.join(REPO, "README.md"), "w") as f:
-        f.write("\n".join(lines))
+        f.write(readme)
+    # MkDocs site: docs/index.md is the README with links relative to docs/
+    with open(os.path.join(docs_dir, "index.md"), "w") as f:
+        f.write(readme.replace("(docs/", "("))
+    nav = [{"Home": "index.md"}]
+    for cat, ids in CATEGORIES:
+        entries = []
+        for aid in ids:
+            fn = next(f for f, a, t in written if a == aid)
+            entries.append({TITLES[aid].split(" - ", 1)[-1]: fn})
+        nav.append({cat: entries})
+    with open(os.path.join(REPO, "data", "nav.yml"), "w") as f:
+        json.dump({"nav": nav}, f, indent=1)  # JSON is valid YAML
     print("WROTE %d docs + README.md to %s" % (len(written), REPO))
     for fn, aid, title in written:
         print("  %s  (id %s)  %s" % (fn, aid, title))

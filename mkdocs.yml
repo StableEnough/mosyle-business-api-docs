@@ -1,0 +1,23 @@
+INHERIT: data/nav.yml
+site_name: Mosyle Business API Docs (unofficial)
+site_url: https://stableenough.github.io/mosyle-business-api-docs/
+repo_url: https://github.com/StableEnough/mosyle-business-api-docs
+docs_dir: docs
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: Light mode}
+markdown_extensions:
+  - tables
+  - toc: {permalink: true}

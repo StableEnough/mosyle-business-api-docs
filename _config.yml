@@ -1,6 +1,0 @@
-title: Mosyle Business API Docs (unofficial)
-theme: jekyll-theme-minimal
-plugins: [jekyll-relative-links]
-relative_links:
-  enabled: true
-exclude: [AGENTS.md, scripts, pyproject.toml, uv.lock, data, .venv]

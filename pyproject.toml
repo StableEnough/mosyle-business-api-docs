@@ -7,3 +7,6 @@ dependencies = ["beautifulsoup4", "html2text"]
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+site = ["mkdocs-material"]

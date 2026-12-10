@@ -1,0 +1,138 @@
+{
+ "nav": [
+  {
+   "Home": "index.md"
+  },
+  {
+   "Getting Started": [
+    {
+     "How to make a Request using the API": "01-first-steps.md"
+    }
+   ]
+  },
+  {
+   "Devices": [
+    {
+     "List Devices": "02-devices-list.md"
+    },
+    {
+     "Update Devices": "03-devices-update.md"
+    },
+    {
+     "Shutdown Devices": "04-devices-shutdown.md"
+    },
+    {
+     "Restart Devices": "05-devices-restart.md"
+    },
+    {
+     "Wipe Devices": "06-devices-wipe.md"
+    },
+    {
+     "Assign Devices": "07-devices-assign.md"
+    },
+    {
+     "Unassign Devices": "08-devices-unassign.md"
+    },
+    {
+     "Lock Devices": "09-devices-lock.md"
+    },
+    {
+     "Lost Mode (iOS only)": "10-devices-lost-mode-ios.md"
+    },
+    {
+     "Activation Lock": "11-devices-activation-lock.md"
+    },
+    {
+     "Custom Variables": "12-devices-custom-variables.md"
+    },
+    {
+     "List Custom Device Attributes": "13-devices-custom-attrs-list.md"
+    },
+    {
+     "Create Custom Device Attributes": "14-devices-custom-attrs-create.md"
+    },
+    {
+     "Assign Custom Device Attributes": "15-devices-custom-attrs-assign.md"
+    },
+    {
+     "Update Custom Device Attributes": "16-devices-custom-attrs-update.md"
+    },
+    {
+     "Remove Custom Device Attributes": "17-devices-custom-attrs-remove.md"
+    },
+    {
+     "Delete Custom Device Attributes": "18-devices-custom-attrs-delete.md"
+    }
+   ]
+  },
+  {
+   "Users": [
+    {
+     "List Users": "19-users-list.md"
+    },
+    {
+     "Create Users": "20-users-create.md"
+    },
+    {
+     "Update Users": "21-users-update.md"
+    }
+   ]
+  },
+  {
+   "User Groups": [
+    {
+     "List User Groups": "22-user-groups-list.md"
+    },
+    {
+     "Create User Groups": "23-user-groups-create.md"
+    },
+    {
+     "Update User Groups": "24-user-groups-update.md"
+    },
+    {
+     "Add Users": "25-user-groups-add-users.md"
+    },
+    {
+     "Remove Users": "26-user-groups-remove-users.md"
+    }
+   ]
+  },
+  {
+   "Device Groups": [
+    {
+     "List Device Groups": "27-device-groups-list.md"
+    },
+    {
+     "Get Info": "28-device-groups-get-info.md"
+    },
+    {
+     "Add / Remove Device": "29-device-groups-add-remove-device.md"
+    }
+   ]
+  },
+  {
+   "Action Logs": [
+    {
+     "List": "30-action-logs-list.md"
+    }
+   ]
+  },
+  {
+   "Cisco ISE": [
+    {
+     "Add and Remove Devices (Cisco ISE)": "31-cisco-ise-add-remove.md"
+    },
+    {
+     "List Devices (Cisco ISE)": "32-cisco-ise-list.md"
+    }
+   ]
+  },
+  {
+   "Mosyle Logs Stream": [
+    {
+     "Mosyle Logs Stream": "33-mosyle-logs-stream.md"
+    }
+   ]
+  }
+ ]
+}
