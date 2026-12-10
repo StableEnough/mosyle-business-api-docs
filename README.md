@@ -1,11 +1,15 @@
-# Mosyle MDM API Documentation
+# Mosyle Business API Documentation
+
+> **Unofficial mirror.** Not affiliated with or endorsed by Mosyle. The content is © Mosyle; this repo is a Markdown copy for easier reading and search. The official docs are in the Mosyle Business admin UI.
+
+**Version 2026.12.10** (date-based; captured 2026-12-10)
 
 Extracted from the Mosyle Business admin UI (Organization → Integrations → Mosyle API Integration → “check our documentation”).
 
 - Source endpoint: `https://businessapi.mosyle.com/v1` (logs stream: `https://businessapilogs.mosyle.com/v1`)
 - Auth: JWT bearer token; obtain via `POST /v1/login` (see [First Steps](docs/01-first-steps.md)).
 - Postman/Insomnia sample: `https://mybusiness.mosyle.com/downloads/api-docs/API%20Business.json` (requires an admin login).
-- 33 articles, captured 2026-12-10.
+- 33 articles.
 
 ## Contents
 

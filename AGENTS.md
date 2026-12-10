@@ -25,7 +25,7 @@ the pipeline is plain python/bash.
 ## Regenerate docs
 
 ```bash
-uv run --with beautifulsoup4 --with html2text python scripts/to_md.py --build
+uv run python scripts/to_md.py --build
 uv run python scripts/clean_md.py
 uv run python scripts/check_artifacts.py
 ```

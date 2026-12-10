@@ -11,7 +11,7 @@ PAGE="${PAGE:-$("$ORCA" tab list --json | jq -r '[.result.tabs[] | select(.url |
 [ -n "$PAGE" ] || { echo "no mybusiness.mosyle.com tab open in Orca (or set PAGE=<id>)"; exit 1; }
 
 uv run python scripts/fetch_from_admin.py --page "$PAGE" --orca "$ORCA"
-uv run --with beautifulsoup4 --with html2text python scripts/to_md.py --build >/dev/null
+uv run python scripts/to_md.py --build >/dev/null
 uv run python scripts/clean_md.py >/dev/null
 uv run python scripts/check_artifacts.py
 

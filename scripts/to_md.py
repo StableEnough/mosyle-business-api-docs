@@ -162,7 +162,11 @@ def build():
             f.write(body)
         written.append((fn, aid, title))
     # README
-    lines = ["# Mosyle MDM API Documentation", "",
+    lines = ["# Mosyle Business API Documentation", "",
+             "> **Unofficial mirror.** Not affiliated with or endorsed by Mosyle. "
+             "The content is © Mosyle; this repo is a Markdown copy for easier reading and search. "
+             "The official docs are in the Mosyle Business admin UI.", "",
+             "**Version %s** (date-based; captured %s)" % (captured.replace("-", "."), captured), "",
              "Extracted from the Mosyle Business admin UI "
              "(Organization → Integrations → Mosyle API Integration → "
              "“check our documentation”).", "",
@@ -173,7 +177,7 @@ def build():
              "- Postman/Insomnia sample: "
              "`https://mybusiness.mosyle.com/downloads/api-docs/API%20Business.json` "
              "(requires an admin login).",
-             "- %d articles, captured %s." % (len(written), captured), "",
+             "- %d articles." % len(written), "",
              "## Contents", ""]
     for cat, ids in CATEGORIES:
         lines.append("### %s" % cat)
