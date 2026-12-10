@@ -4,10 +4,10 @@ To restart a device you will access the Mosyle API endpoint **/devices** and pas
 
 | Key | Type | Required | Description |
 |---|---|---|---|
-| devices | array[string] | _Required_ | Devices UDID |
+| devices | array[string] | _Required*_ | Devices UDID |
 | groups | array[string] | _Optional_ | Device Group ID - Sends the command to all devices in the group |
 
-- If a **Device Group ID** has been passed, it is not required to include the **Unique Device Identifier**.
+* * If a **Device Group ID** has been passed, it is not required to include the **Unique Device Identifier**.
 
 Example request:
 

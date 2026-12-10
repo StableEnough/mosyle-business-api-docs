@@ -1,6 +1,6 @@
 # Users Operations - Create Users
 
-When you access the Mosyle API endpoint **/users** and pass the value **create_user** through the parameter **operation** you will create users in your company account.
+When you access the Mosyle API endpoint /**users** and pass the value **create_user** through the parameter **operation** you will create users in your company account.
 
 | Key | Type | Required | Description |
 |---|---|---|---|

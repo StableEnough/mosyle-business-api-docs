@@ -177,7 +177,9 @@ def build():
              "- Postman/Insomnia sample: "
              "`https://mybusiness.mosyle.com/downloads/api-docs/API%20Business.json` "
              "(requires an admin login).",
-             "- %d articles." % len(written), "",
+             "- %d articles." % len(written),
+             "- License: the docs are © Mosyle. The scripts in `scripts/` are MIT (see `scripts/LICENSE`).",
+             "- Changes between captures: see [CHANGELOG](https://github.com/StableEnough/mosyle-business-api-docs/blob/main/CHANGELOG.md).", "",
              "## Contents", ""]
     for cat, ids in CATEGORIES:
         lines.append("### %s" % cat)

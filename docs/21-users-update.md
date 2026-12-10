@@ -1,6 +1,6 @@
 # Users Operations - Update Users
 
-When you access the Mosyle API endpoint **/users** and pass the value **update_user** through the parameter **operation** you can update users in your company account. This action requires the key parameter **iduser** to indicate which user should be updated.
+When you access the Mosyle API endpoint /**users** and pass the value **update_user** through the parameter **operation** you can update users in your company account. This action requires the key parameter **iduser** to indicate which user should be updated.
 
 Pass the fields to be updated as a key. The list of parameters are in the table below.
 

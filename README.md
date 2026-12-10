@@ -10,6 +10,8 @@ Extracted from the Mosyle Business admin UI (Organization → Integrations → M
 - Auth: JWT bearer token; obtain via `POST /v1/login` (see [First Steps](docs/01-first-steps.md)).
 - Postman/Insomnia sample: `https://mybusiness.mosyle.com/downloads/api-docs/API%20Business.json` (requires an admin login).
 - 33 articles.
+- License: the docs are © Mosyle. The scripts in `scripts/` are MIT (see `scripts/LICENSE`).
+- Changes between captures: see [CHANGELOG](https://github.com/StableEnough/mosyle-business-api-docs/blob/main/CHANGELOG.md).
 
 ## Contents
 

@@ -48,7 +48,7 @@ The response will contain a Bearer Token as a JSON Web Token (JWT) in the header
 
 When accessing any other Mosyle Logs Stream API endpoints, include the string "Bearer" followed by the JWT in the request header along with the access token.
 
-**Note:** If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.
+*Note: If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.
 
 The following snippet will be used in all subsequent requests:
 
@@ -61,7 +61,7 @@ curl --location 'https://businessapilogs.mosyle.com/v1' \
 
 **Request Logs Stream**
 
-When you access the Mosyle Logs Stream API endpoint **/logsstream**, all selected logs will be listed.
+When you access the Mosyle Logs Stream API endpoint **/logsstream** , all selected logs will be listed.
 
 You can pass an additional parameter to filter your search or change the result.
 

@@ -9,7 +9,7 @@ Available options:
 | Key | Type | Required | Description |
 |---|---|---|---|
 | operation | String | _Required_ | enable_activationlock<br>disable_activationlock |
-| devices | Array [string] | _Required_ | Array of Unique Device Identifier (Device UDID) |
+| devices | Array [string] | _Required___ | Array of Unique Device Identifier (Device UDID) |
 | lost_message | String | _Optional_ | The message to display on the screen of the device |
 
 **Example Request to Enable Activation Lock:**

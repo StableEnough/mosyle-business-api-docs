@@ -48,7 +48,7 @@ The response will contain a Bearer Token as a JSON Web Token (JWT) in the header
 
 When accessing any other Mosyle API endpoints, include the string "Bearer" followed by the JWT in the request header along with the access token.
 
-**Note:** If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.
+*Note: If you are using PowerShell, you will need to utilize 'Invoke-WebRequest' to view the Bearer token to then parse or copy/paste it as necessary.
 
 The following snippet will be used in all subsequent requests:
 
@@ -63,4 +63,4 @@ For more examples with other languages and to test the API, [click here to downl
 
 Attention: You must change the environment variables and provide your API Token Access, Email and Password when you open the sample archive on Postman or Insomnia.
 
-Check out the next articles to learn more about the endpoints **/users**, **/devices**, **/usergroups**, **/devicegroups** and their **operations**.
+Check out the next articles to learn more about the endpoints **/users** , **/devices** , **/usergroups** ,**/devicegroups** and their**operations.**

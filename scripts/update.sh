@@ -29,10 +29,23 @@ n=0; BASE_TAG=$TAG
 while git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || git ls-remote --exit-code --tags origin "$TAG" >/dev/null 2>&1; do
   n=$((n+1)); TAG="$BASE_TAG.$n"
 done
-git add docs README.md data/titles.json data/captured.txt
+git add docs README.md data/titles.json data/nav.yml data/captured.txt
+# changelog entry = what changed in docs/ (A added, M changed, D removed); reused as release notes
+NOTES=$(mktemp)
+{
+  echo "## ${TAG#v} (captured $(cat data/captured.txt))"
+  echo
+  git diff --cached --name-status -- docs ':!docs/index.md' | while read -r st f; do
+    case $st in A) w=Added;; D) w=Removed;; *) w=Changed;; esac
+    echo "- $w: $(basename "$f" .md)"
+  done
+  echo
+} > "$NOTES"
+{ head -4 CHANGELOG.md; cat "$NOTES"; tail -n +5 CHANGELOG.md; } > CHANGELOG.md.new && mv CHANGELOG.md.new CHANGELOG.md
+git add CHANGELOG.md
 git commit -m "Update Mosyle API docs (captured $(cat data/captured.txt))"
 git tag "$TAG"
 git push origin HEAD:main "$TAG"
 export NO_MKDOCS_2_WARNING=1
 uv run --group site mkdocs gh-deploy --force
-gh release create "$TAG" --title "${TAG#v}" --notes "Captured $(cat data/captured.txt). $(jq length data/titles.json) articles."
+gh release create "$TAG" --title "${TAG#v}" --notes-file "$NOTES"
