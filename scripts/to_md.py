@@ -145,6 +145,12 @@ def build():
     docs_dir = os.path.join(REPO, "docs")
     os.makedirs(docs_dir, exist_ok=True)
     slug_by_id = {aid: slug for aid, slug in ORDER}
+    new = [a for a in TITLES if a not in slug_by_id]
+    gone = [a for a in slug_by_id if a not in TITLES]
+    if new or gone:
+        sys.exit("ORDER/CATEGORIES out of sync with data/titles.json. Add to to_md.py: %s. "
+                 "Remove from to_md.py: %s" % ([(a, TITLES[a]) for a in new], gone))
+    captured = open(os.path.join(REPO, "data", "captured.txt")).read().strip()
     written = []
     for idx, (aid, slug) in enumerate(ORDER, 1):
         html = open(os.path.join(RAW, "%s.html" % aid)).read()
@@ -167,7 +173,7 @@ def build():
              "- Postman/Insomnia sample: "
              "`https://mybusiness.mosyle.com/downloads/api-docs/API%20Business.json` "
              "(requires an admin login).",
-             "- %d articles, captured %s." % (len(written), "2026-12-10"), "",
+             "- %d articles, captured %s." % (len(written), captured), "",
              "## Contents", ""]
     for cat, ids in CATEGORIES:
         lines.append("### %s" % cat)

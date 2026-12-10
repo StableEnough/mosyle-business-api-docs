@@ -19,7 +19,8 @@ the pipeline is plain python/bash.
 | `scripts/to_md.py` | HTML → markdown generator (`--build` rebuilds all + README) |
 | `scripts/clean_md.py` | fence-aware post-pass: repairs conversion artifacts in docs/ |
 | `scripts/check_artifacts.py` | gate: flags anything clean_md.py would fix; exit 1 on hits |
-| `scripts/fetch_from_admin.py` | pulls window.__docs batches from a logged-in admin page |
+| `scripts/fetch_from_admin.py` | fetches list + articles from a logged-in admin page into data/ |
+| `scripts/update.sh` | one-shot: fetch, build, clean, check, optionally publish |
 
 ## Regenerate docs
 
@@ -35,46 +36,22 @@ Set `MOSYLE_REPO=<dir>` to redirect all scripts at a different checkout.
 
 ## Re-fetch from Mosyle (read-only, user's browser session)
 
-The docs are not downloadable anonymously; they live behind the admin UI.
-Capture method (validated 2026-12-10):
+The docs live behind the admin UI. The user must be logged in to
+https://mybusiness.mosyle.com in a tab of Orca's browser and export
+`MOSYLE_COMPANY_ID` (the `usertab_current_idcompany` value the admin UI sends;
+never commit it).
 
-1. The user is logged in to https://mybusiness.mosyle.com in their own Chrome.
-2. You need any channel that can run JavaScript on that page. Verified default:
-   the Orca CLI: `orca tab list --json` finds the page id, `orca eval --page
-   <id> --expression '<js>'` runs the snippet. Any other JS-eval channel
-   (CDP, a browser MCP tool, the devtools console) works identically: run the
-   snippet below, then read back `window.__docs`. Navigation is optional: a
-   valid admin session is enough (verified from the dashboard root,
-   2026-12-10). If you do navigate, stay read-only (Organization →
-   Integrations → Mosyle API Integration).
-3. Populate `window.__docs` via jQuery (ids from data/titles.json):
-
-```js
-(async () => {
-  const ids = [/* paste ids from data/titles.json */];
-  window.__docs = {}; window.__errs = [];
-  for (const id of ids) {
-    const html = await new Promise(res => jQuery.ajax({
-      url: 'screens/scules/mdm/api/article.php?idarticle=' + id,
-      type: 'POST',
-      data: 'usertab_current_os=mac&usertab_current_idcompany=<your-company-id>',
-      success: t => res(t),
-      error: x => res('ERRHTTP' + x.status),
-    }));
-    if (String(html).startsWith('ERRHTTP')) window.__errs.push(id + ':' + html);
-    else window.__docs[id] = html;
-  }
-  return JSON.stringify({ done: Object.keys(window.__docs).length, errs: window.__errs });
-})()
+```bash
+MOSYLE_COMPANY_ID=<id> scripts/update.sh            # fetch, rebuild, check, show diff
+MOSYLE_COMPANY_ID=<id> scripts/update.sh --publish  # also commit, tag vYYYY.MM.DD, push, release
 ```
 
-4. `python scripts/fetch_from_admin.py --page <page-id>` (Orca page id from
-   `orca tab list --json`) → writes data/raw/. The script only batches the
-   snippet above through the Orca CLI; with a different channel, run the
-   snippet and save `window.__docs` to data/raw/<id>.html yourself.
-5. If the article list changed, update data/titles.json (list endpoint:
-   POST `screens/scules/mdm/api/articles.php`, same POST data) and add new ids
-   to ORDER/CATEGORIES in scripts/to_md.py.
+If `to_md.py` reports ORDER/CATEGORIES out of sync, a new article appeared:
+add its id and slug to ORDER and CATEGORIES in scripts/to_md.py, then re-run.
+Any other JS-eval channel works if you port `fetch_from_admin.py`'s two
+requests (articles.php list, article.php?idarticle=<id>), both jQuery POSTs
+with `usertab_current_os=mac&usertab_current_idcompany=<id>`.
+
 
 ### Hard-won rules (do not violate)
 
