@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Scan staged changes for secrets. Enable: git config core.hooksPath .githooks
+command -v betterleaks >/dev/null || { echo "betterleaks not installed; skipping secret scan" >&2; exit 0; }
+exec betterleaks git --staged --no-banner -c "$(git rev-parse --show-toplevel)/.betterleaks.toml"

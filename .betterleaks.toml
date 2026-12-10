@@ -1,0 +1,7 @@
+# Doc examples use these placeholder values; everything else is scanned by default rules.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "placeholder credentials in API examples"
+regexes = ['''^(Bearer_Token|Access_Token|User_Password)$''']

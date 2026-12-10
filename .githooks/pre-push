@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Scan the whole history for secrets before pushing.
+command -v betterleaks >/dev/null || { echo "betterleaks not installed; skipping secret scan" >&2; exit 0; }
+top=$(git rev-parse --show-toplevel)
+exec betterleaks git "$top" --no-banner -c "$top/.betterleaks.toml"

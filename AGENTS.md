@@ -22,6 +22,12 @@ the pipeline is plain python/bash.
 | `scripts/fetch_from_admin.py` | fetches list + articles from a logged-in admin page into data/ |
 | `scripts/update.sh` | one-shot: fetch, build, clean, check, optionally publish |
 
+## Secret scanning
+
+betterleaks runs in `.githooks/` (pre-commit: staged changes; pre-push: full history),
+config in `.betterleaks.toml` (allowlists the placeholder values used in examples).
+Enable per checkout: `git config core.hooksPath .githooks`. Never put real tokens in docs.
+
 ## Regenerate docs
 
 ```bash
