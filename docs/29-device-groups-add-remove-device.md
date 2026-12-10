@@ -8,10 +8,10 @@ Available options:
 |---|---|---|---|
 | operation | string | _Required_ | update_devices |
 | iddevicegroup | integer | _Required_ | Device Group ID |
-| add | [string] | _Optional*_ | List of the Device UDIDs to add to the specific device group |
-| remove | [string] | _Optional*_ | List of the Device UDIDs to remove from the specific device group |
+| add | [string] | _Optional_ | List of the Device UDIDs to add to the specific device group |
+| remove | [string] | _Optional_ | List of the Device UDIDs to remove from the specific device group |
 
-*  At least one must be included
+- At least one must be included
 
 Example request:
 

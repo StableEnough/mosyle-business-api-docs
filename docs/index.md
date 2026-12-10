@@ -1,6 +1,6 @@
 # Mosyle Business API Documentation
 
-> **Unofficial mirror.** Not affiliated with or endorsed by Mosyle. The content is © Mosyle; this repo is a Markdown copy for easier reading and search. The official docs are in the Mosyle Business admin UI.
+> **Unofficial mirror**. Not affiliated with or endorsed by Mosyle. The content is © Mosyle; this repo is a Markdown copy for easier reading and search. The official docs are in the Mosyle Business admin UI.
 
 **Version 2026.12.10** (date-based; captured 2026-12-10)
 

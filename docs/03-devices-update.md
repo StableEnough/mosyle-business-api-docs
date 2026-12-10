@@ -1,6 +1,6 @@
 # Devices Operations - Update Devices
 
-To update a device, you will access the Mosyle API endpoint **/devices** and pass the value **update_device** through the parameter **operation,** this action requires the key parameter _serialnumber_ to filter which devices you want to update.
+To update a device, you will access the Mosyle API endpoint **/devices** and pass the value **update_device** through the parameter **operation**, this action requires the key parameter _serialnumber_ to filter which devices you want to update.
 
 You can pass what fields you want to update as a key, see the options below:
 
@@ -76,6 +76,3 @@ Without any field:
   ]
 }
 ```
-
-`
-`

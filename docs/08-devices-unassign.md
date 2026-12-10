@@ -1,14 +1,14 @@
 # Devices Operations - Unassign Devices
 
-To unassign devices from specific users you will access the Mosyle API endpoint **/devices** and pass the value **change_to_limbo** through the parameter **operation.** This action requires the **devices** key parameter with the value as an array to include the _device UDID_.
+To unassign devices from specific users you will access the Mosyle API endpoint **/devices** and pass the value **change_to_limbo** through the parameter **operation**. This action requires the **devices** key parameter with the value as an array to include the _device UDID_.
 
 | Key | Type |  | Description |
 |---|---|---|---|
-| operation | String | _ Required_ | change_to_limbo |
-| devices | Array | _ Required*_ | An array of Unique Device Identifier (UDID). |
+| operation | String | _Required_ | change_to_limbo |
+| devices | Array | _Required_ | An array of Unique Device Identifier (UDID). |
 | groups | Array | _Optional_ | An array of Device Group IDs - Sends the command to all devices in the group |
 
-* * If a **Device Group ID** has been passed, it is not required to include the **Unique Device Identifier**.
+- If a **Device Group ID** has been passed, it is not required to include the **Unique Device Identifier**.
 
 Example request:
 
@@ -83,6 +83,3 @@ Some devices not found:
   ]
 }
 ```
-
-`
-`

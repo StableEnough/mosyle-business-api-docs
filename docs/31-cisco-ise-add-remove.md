@@ -1,6 +1,6 @@
 # Cisco ISE - Add and Remove Devices (Cisco ISE)
 
-To add or remove a device from the Cisco ISE list you will access the Mosyle API endpoint **/ciscoise** and pass the value **add** or**remove** through the parameter **action**.
+To add or remove a device from the Cisco ISE list you will access the Mosyle API endpoint **/ciscoise** and pass the value **add** or **remove** through the parameter **action**.
 
 | Key | Type |  | Description |
 |---|---|---|---|

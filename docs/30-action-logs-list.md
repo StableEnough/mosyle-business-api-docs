@@ -1,6 +1,6 @@
 # Action Logs - List
 
-When you access the Mosyle API endpoint **/adminlogs** , all Administrative action logs will be listed.
+When you access the Mosyle API endpoint **/adminlogs**, all Administrative action logs will be listed.
 
 You can pass additional parameters to filter your search or change the result.
 
@@ -8,8 +8,8 @@ Available options:
 
 | Key | Type |  | Description |
 |---|---|---|---|
-| page | Integer | _ Optional_ | The API does not send the entire list of logs in one request. Pagination should be used to get more data if the response has more pages (default: 1). |
-| filter_options | Array of strings | _ Optional_ | Values that can be used to filter the Action Logs: start_date (timestamp), end_date (timestamp), idusers (array of users id). |
+| page | Integer | _Optional_ | The API does not send the entire list of logs in one request. Pagination should be used to get more data if the response has more pages (default: 1). |
+| filter_options | Array of strings | _Optional_ | Values that can be used to filter the Action Logs: start_date (timestamp), end_date (timestamp), idusers (array of users id). |
 
 Example request:
 

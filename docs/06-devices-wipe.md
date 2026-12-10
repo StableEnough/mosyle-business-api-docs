@@ -4,12 +4,12 @@ To wipe a device you will access the Mosyle API endpoint **/devices** and pass t
 
 | Key | Type |  | Description |
 |---|---|---|---|
-| operation | String | _ Required_ | wipe_devices |
-| devices | Array | _ Required*_ | An array of Unique Device Identifier (UDID). |
+| operation | String | _Required_ | wipe_devices |
+| devices | Array | _Required_ | An array of Unique Device Identifier (UDID). |
 | groups | Array | _Optional_ | An array of Device Group IDs - Sends the command to all devices in the group |
-| options | Object (key => value) | _ Optional_ | pin_code (6 digits) [macOS only]<br>PreserveDataPlan (bool) [iOS only]<br>DisallowProximitySetup (bool) [iOS only]<br>RevokeVPPLicenses (bool) [iOS & tvOS only]<br>EnableReturnToService (bool) [iOS & tvOS only] - When enabled, this service will use the default WiFi which can be set in the WiFi Authentication profile.<br>ShouldRetryEnrollment (bool) [iOS/iPadOS27+ only] - When enabled, the device retries Return to Service enrollment if the initial enrollment fails after erasure. Requires "EnableReturnToService" to be true. |
+| options | Object (key => value) | _Optional_ | pin_code (6 digits) [macOS only]<br>PreserveDataPlan (bool) [iOS only]<br>DisallowProximitySetup (bool) [iOS only]<br>RevokeVPPLicenses (bool) [iOS & tvOS only]<br>EnableReturnToService (bool) [iOS & tvOS only] - When enabled, this service will use the default WiFi which can be set in the WiFi Authentication profile.<br>ShouldRetryEnrollment (bool) [iOS/iPadOS27+ only] - When enabled, the device retries Return to Service enrollment if the initial enrollment fails after erasure. Requires "EnableReturnToService" to be true. |
 
-* * If a **Device Group ID** has been passed, it is not required to include the **Unique Device Identifier**.
+- If a **Device Group ID** has been passed, it is not required to include the **Unique Device Identifier**.
 
 Example request:
 
